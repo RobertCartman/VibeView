@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+base=$(dirname "$(readlink -f "$0")")
+qt="$base/python/lib/python3.13/site-packages/PyQt6/Qt6"
+export QT_PLUGIN_PATH="$qt/plugins"
+export QT_QPA_PLATFORM_PLUGIN_PATH="$qt/plugins/platforms"
+unset QT_STYLE_OVERRIDE QT_QPA_PLATFORMTHEME
+exec "$base/python/bin/python3" -EsB "$base/usr/share/vibeview/viewer.py" "$@"

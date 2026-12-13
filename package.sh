@@ -2,8 +2,14 @@
 set -eu
 cd "$(dirname "$0")"
 version=$(cat VERSION)
-root=$(mktemp -d)
-trap 'rm -rf "$root"' EXIT
+target=${1:-deb}
+case "$target" in
+    deb|rpm|appimage|all) ;;
+    *) echo "Usage: $0 [deb|rpm|appimage|all]" >&2; exit 2 ;;
+esac
+work=$(mktemp -d)
+root="$work/deb"
+trap 'rm -rf "$work"' EXIT
 app="$root/usr/share/vibeview"
 install -d "$root/DEBIAN" "$root/usr/bin" "$app/Icons"
 install -m644 LICENSE VERSION playback.py viewer.py canvas.py images.py metadata.py orientation.py README.md "$app/"
@@ -12,6 +18,16 @@ install -m755 imageviewer "$app/"
 ln -s imageviewer "$app/vibeview"
 mkdir -p dist
 tar -C "$root/usr/share" -czf "dist/vibeview-$version.tar.gz" vibeview
+if [ "$target" = rpm ] || [ "$target" = all ]; then
+    mkdir -p "$work/rpm/SOURCES"
+    cp "dist/vibeview-$version.tar.gz" imageviewer.desktop "$work/rpm/SOURCES/"
+    rpmbuild -bb --define "_tmppath $work" --define "_dbpath $work/rpm/db" --define "_topdir $work/rpm" --define "app_version $version" packaging/vibeview.spec
+    cp "$work"/rpm/RPMS/noarch/*.rpm dist/
+fi
+if [ "$target" = appimage ] || [ "$target" = all ]; then
+    packaging/appimage.sh "$work/AppDir" "$app" "$version"
+fi
+if [ "$target" != deb ] && [ "$target" != all ]; then exit 0; fi
 install -Dm644 imageviewer.desktop "$root/usr/share/applications/plasma-imageviewer.desktop"
 install -Dm644 Icons/appicon.png "$root/usr/share/pixmaps/vibeview.png"
 ln -s imageviewer "$root/usr/bin/vibeview"

@@ -80,19 +80,62 @@ Run `python3 test_metadata.py` for the metadata round-trip tests.
 
 ## Install or transfer
 
-On Kubuntu with dpkg-deb, run `./package.sh` from the source checkout.
-Copy either file in dist to the target computer. Open a terminal in the
-folder containing the copied file.
+Download the package for your system from [GitHub Releases](https://github.com/RobertCartman/VibeView/releases/latest).
+Run these commands in the directory containing the download.
 
-- Install with `sudo apt install ./vibeview_1.3.2_all.deb`.
-  Launch VibeView from Graphics or use Dolphin's Open With menu.
-  Uninstall with `sudo apt remove plasma-imageviewer`.
+### Fedora KDE
+
+```sh
+sudo dnf install ./vibeview-1.3.2-1.noarch.rpm
+```
+
+Launch VibeView from Graphics or run `vibeview`. The unsigned RPM uses
+system Python, PyQt6, Qt Multimedia and Pillow. Remove with `sudo dnf remove vibeview`.
+
+### AppImage for x86-64 Linux
+
+```sh
+chmod +x VibeView-1.3.2-x86_64.AppImage
+./VibeView-1.3.2-x86_64.AppImage
+```
+
+Includes Python, PyQt6, Qt Multimedia and Pillow. Requires a modern Linux
+desktop with glibc 2.34 or later and system graphics and audio libraries.
+If FUSE is unavailable, run `./VibeView-1.3.2-x86_64.AppImage --appimage-extract-and-run`.
+No root privileges are needed.
+
+### Kubuntu
+
+Install with `sudo apt install ./vibeview_1.3.2_all.deb`.
+Launch VibeView from Graphics or use Dolphin's Open With menu.
+Uninstall with `sudo apt remove plasma-imageviewer`.
+
+### Portable source archive
+
 - For a user-local copy, extract `tar -xzf vibeview-1.3.2.tar.gz`
   and run `./vibeview/vibeview`. Keep the extracted folder
   together. This archive requires system Python, PyQt6 and Pillow 10+
   plus Qt Wayland and image plugins. On Kubuntu install these with
   `sudo apt install python3-pyqt6 python3-pyqt6.qtmultimedia python3-pil qt6-wayland qt6-image-formats-plugins`.
   KDE image format plugins add extra formats where available.
+
+## Building packages
+
+Run these commands from a checkout. All targets also produce the portable
+source archive in `dist/`.
+
+| Command | Build requirements |
+| --- | --- |
+| `./package.sh` (DEB) | dpkg-deb |
+| `./package.sh rpm` | rpmbuild |
+| `./package.sh appimage` | x86-64 Linux, curl, tar, sha256sum, mksquashfs with zstd |
+| `./package.sh all` | All of the above |
+
+AppImage builds download a checksum-verified AppImage type 2 runtime,
+standalone CPython and pinned wheels. See `packaging/appimage.sh` and
+`packaging/wheels.txt`. The default download cache is
+`~/.cache/vibeview-build`. If the upstream continuous runtime changes,
+verify its new checksum before updating the pin.
 
 ## Video playback
 
