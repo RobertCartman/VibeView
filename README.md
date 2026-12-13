@@ -7,8 +7,6 @@ selection, annotate images and play videos without switching applications.
 > [!NOTE]
 > **100% vibe-coded. Human-tested.**
 >
-> Robert Cartman directed development and tested VibeView by hand.
->
 > **AI contributor** — OpenAI Codex generated the code and helped test and debug it.
 
 **Install VibeView** · [Ubuntu, Kubuntu or Debian](#ubuntu-kubuntu-and-debian) · [Fedora](#fedora) · [AppImage](#appimage) · [All releases](https://github.com/RobertCartman/VibeView/releases)
