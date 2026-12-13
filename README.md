@@ -4,18 +4,104 @@ VibeView is a Qt 6 image viewer, editor and video player for Linux, developed
 on Kubuntu with KDE Plasma and Wayland. Browse mixed folders, zoom into a
 selection, annotate images and play videos without switching applications.
 
-[Download the latest release](https://github.com/RobertCartman/VibeView/releases/latest)
-or follow the [installation instructions](#install-or-transfer).
+> [!NOTE]
+> **100% vibe-coded. Human-tested.**
+>
+> Robert Cartman directed development and tested VibeView by hand.
+>
+> **AI contributor** — OpenAI Codex generated the code and helped test and debug it.
+
+**Install VibeView** · [Ubuntu, Kubuntu or Debian](#ubuntu-kubuntu-and-debian) · [Fedora](#fedora) · [AppImage](#appimage) · [All releases](https://github.com/RobertCartman/VibeView/releases)
+
+![VibeView on KDE Plasma showing a photograph of two bison, the editing toolbar and the file status bar](docs/vibeview-kde.jpeg)
+
+## Install or transfer
+
+Choose **one** method below. These instructions use [VibeView 1.3.2](https://github.com/RobertCartman/VibeView/releases/tag/v1.3.2).
+For a different version, replace the filename in each command with the one you downloaded.
+
+### Ubuntu, Kubuntu and Debian
+
+1. [Download the DEB package](https://github.com/RobertCartman/VibeView/releases/download/v1.3.2/vibeview_1.3.2_all.deb).
+2. Open your file manager, go to the folder containing the download, right-click an empty area and choose **Open Terminal Here**.
+3. Refresh the package list and install VibeView. Keep the `./` before the filename so APT uses the local download.
+
+   ```sh
+   sudo apt update
+   sudo apt install ./vibeview_1.3.2_all.deb
+   ```
+
+4. Enter your password when prompted. Review the packages APT proposes and confirm the installation.
+5. Search for **VibeView** in the application menu or run `vibeview` in the terminal.
+
+If APT cannot find the required Qt packages or Pillow 10 or later, try the [AppImage](#appimage) on x86-64.
+To uninstall the DEB, run `sudo apt remove plasma-imageviewer`. The package retains its original name for upgrades.
+
+### Fedora
+
+1. [Download the RPM package](https://github.com/RobertCartman/VibeView/releases/download/v1.3.2/vibeview-1.3.2-1.noarch.rpm).
+2. Open the download folder in your file manager. In Dolphin, right-click an empty area and choose **Open Terminal Here**.
+3. Install the local RPM and its dependencies.
+
+   ```sh
+   sudo dnf install ./vibeview-1.3.2-1.noarch.rpm
+   ```
+
+4. Enter your password when prompted. Review the proposed changes and confirm the installation.
+5. Open **VibeView** from the application menu or run `vibeview` in the terminal.
+
+The RPM is unsigned. If your system requires signed RPMs, use the [AppImage](#appimage) on x86-64.
+To uninstall the RPM, run `sudo dnf remove vibeview`.
+
+### AppImage
+
+Use this option to try VibeView without administrator privileges or a system installation.
+The AppImage bundles Python, PyQt6, Qt Multimedia and Pillow. It requires an x86-64 Linux
+desktop with glibc 2.34 or later and system graphics and audio libraries.
+
+1. [Download the x86-64 AppImage](https://github.com/RobertCartman/VibeView/releases/download/v1.3.2/VibeView-1.3.2-x86_64.AppImage).
+2. Move the file to a folder where you want to keep it. Open a terminal in that folder.
+3. Make the file executable once.
+
+   ```sh
+   chmod +x VibeView-1.3.2-x86_64.AppImage
+   ```
+
+4. Launch it from the same folder.
+
+   ```sh
+   ./VibeView-1.3.2-x86_64.AppImage
+   ```
+
+5. On subsequent launches, double-click the file in Dolphin or repeat step 4.
+
+**If you get a FUSE or mounting error**, run the AppImage in extraction mode.
+
+```sh
+./VibeView-1.3.2-x86_64.AppImage --appimage-extract-and-run
+```
+
+To remove the AppImage, close VibeView and delete the downloaded file.
+
+### Portable source archive
+
+The [source archive](https://github.com/RobertCartman/VibeView/releases/download/v1.3.2/vibeview-1.3.2.tar.gz)
+uses system Python, PyQt6, Qt Multimedia, Pillow 10+ and Qt image plugins.
+On Kubuntu, open a terminal in the download folder and run
+
+```sh
+sudo apt install python3-pyqt6 python3-pyqt6.qtmultimedia python3-pil qt6-wayland qt6-image-formats-plugins
+tar -xzf vibeview-1.3.2.tar.gz
+./vibeview/vibeview
+```
+
+Keep the extracted folder together.
 
 ## Getting started
 
+Press **Ctrl+O** to open a file or drag an image or video onto the window.
+Scroll to browse the folder and double-click to toggle fullscreen.
 See **Help → About VibeView** for the version and credits.
-
-Run `./vibeview` or `./vibeview /path/to/photo.jpg` from this folder.
-Use Ctrl+O or drop a local image or video onto the canvas. The launcher uses system
-Python 3 and PyQt6 with Qt Multimedia. Kubuntu's qt6-wayland,
-qt6-image-formats-plugins and kimageformat6-plugins provide desktop and
-format support. No build step is required.
 
 | Input | Action |
 | --- | --- |
@@ -77,47 +163,6 @@ WebP file in place. It removes standard descriptive fields including GPS
 while keeping color profiles and necessary orientation. It does not
 guarantee removal of proprietary data or external sidecar files.
 Run `python3 test_metadata.py` for the metadata round-trip tests.
-
-## Install or transfer
-
-Download the package for your system from [GitHub Releases](https://github.com/RobertCartman/VibeView/releases/latest).
-Run these commands in the directory containing the download.
-
-### Fedora KDE
-
-```sh
-sudo dnf install ./vibeview-1.3.2-1.noarch.rpm
-```
-
-Launch VibeView from Graphics or run `vibeview`. The unsigned RPM uses
-system Python, PyQt6, Qt Multimedia and Pillow. Remove with `sudo dnf remove vibeview`.
-
-### AppImage for x86-64 Linux
-
-```sh
-chmod +x VibeView-1.3.2-x86_64.AppImage
-./VibeView-1.3.2-x86_64.AppImage
-```
-
-Includes Python, PyQt6, Qt Multimedia and Pillow. Requires a modern Linux
-desktop with glibc 2.34 or later and system graphics and audio libraries.
-If FUSE is unavailable, run `./VibeView-1.3.2-x86_64.AppImage --appimage-extract-and-run`.
-No root privileges are needed.
-
-### Kubuntu
-
-Install with `sudo apt install ./vibeview_1.3.2_all.deb`.
-Launch VibeView from Graphics or use Dolphin's Open With menu.
-Uninstall with `sudo apt remove plasma-imageviewer`.
-
-### Portable source archive
-
-- For a user-local copy, extract `tar -xzf vibeview-1.3.2.tar.gz`
-  and run `./vibeview/vibeview`. Keep the extracted folder
-  together. This archive requires system Python, PyQt6 and Pillow 10+
-  plus Qt Wayland and image plugins. On Kubuntu install these with
-  `sudo apt install python3-pyqt6 python3-pyqt6.qtmultimedia python3-pil qt6-wayland qt6-image-formats-plugins`.
-  KDE image format plugins add extra formats where available.
 
 ## Building packages
 
