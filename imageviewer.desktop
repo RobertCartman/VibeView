@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=VibeView
+Comment=Browse images and videos, edit photos and play local clips
+Exec=vibeview %f
+Icon=vibeview
+Terminal=false
+Categories=Graphics;Viewer;
+MimeType=image/jpeg;image/png;image/webp;image/bmp;image/gif;image/tiff;image/svg+xml;image/avif;image/heif;image/heic;image/jxl;video/mp4;video/x-m4v;video/x-matroska;video/quicktime;video/webm;video/x-msvideo;video/mpeg;video/mp2t;video/x-ms-wmv;video/x-flv;video/ogg;video/3gpp;
